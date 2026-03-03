@@ -1,0 +1,29 @@
+Name = "Czechia"
+Code = "czechia"
+URL = "https://www.czechia.com"
+Since = "v4.X.X"
+
+Example = """
+# Required:
+CZECHIA_TOKEN=your_api_token \
+lego --dns czechia -d example.com run
+
+# Optional (useful if lego cannot reliably detect the authoritative zone):
+CZECHIA_API_TOKEN=your_api_token \
+CZECHIA_ZONE=example.com \
+lego --dns czechia -d example.com run
+"""
+
+[Configuration]
+  [Configuration.Credentials]
+    CZECHIA_API_TOKEN = "API token for Czechia REST API (sent as AuthorizationToken header)"
+
+  [Configuration.Additional]
+    CZECHIA_ZONE = "DNS zone to use for API calls (e.g. example.com). If unset, lego uses the domain provided on the command line."
+    CZECHIA_TTL = "TTL for TXT record (default: 3600)"
+    CZECHIA_PROPAGATION_TIMEOUT = "Maximum waiting time for DNS propagation (default: 2m)"
+    CZECHIA_POLLING_INTERVAL = "DNS propagation polling interval (default: 10s)"
+
+[Links]
+  API = "https://api.czechia.com/swagger/index.html"
+  Website = "https://www.czechia.com"

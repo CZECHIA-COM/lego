@@ -49,6 +49,7 @@ func allDNSCodes() string {
 		"constellix",
 		"corenetworks",
 		"cpanel",
+		"czechia",
 		"ddnss",
 		"derak",
 		"desec",
@@ -1025,6 +1026,25 @@ func displayDNSHelp(w io.Writer, name string) error {
 
 		ew.writeln()
 		ew.writeln(`More information: https://go-acme.github.io/lego/dns/cpanel`)
+
+	case "czechia":
+		// generated from: providers/dns/czechia/czechia.toml
+		ew.writeln(`Configuration for Czechia.`)
+		ew.writeln(`Code:	'czechia'`)
+		ew.writeln(`Since:	'v4.X.X'`)
+		ew.writeln()
+
+		ew.writeln(`Credentials:`)
+		ew.writeln(`	- "CZECHIA_API_TOKEN":	API token for Czechia REST API (sent as AuthorizationToken header)`)
+		ew.writeln()
+
+		ew.writeln(`Additional Configuration:`)
+		ew.writeln(`	- "CZECHIA_POLLING_INTERVAL":	DNS propagation polling interval (default: 10s)`)
+		ew.writeln(`	- "CZECHIA_PROPAGATION_TIMEOUT":	Maximum waiting time for DNS propagation (default: 2m)`)
+		ew.writeln(`	- "CZECHIA_TTL":	TTL for TXT record (default: 3600)`)
+
+		ew.writeln()
+		ew.writeln(`More information: https://go-acme.github.io/lego/dns/czechia`)
 
 	case "ddnss":
 		// generated from: providers/dns/ddnss/ddnss.toml
